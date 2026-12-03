@@ -7,6 +7,7 @@ import Seo from '../components/Seo'
 import { MdCheckCircle, MdExpandMore } from 'react-icons/md'
 import { getTiers } from '../utils/bundlePricing'
 import { trackViewContent } from '../utils/metaPixel'
+import { trackTikTokViewContent } from '../utils/tiktokPixel'
 import { SITE_URL, optimizeImage, pageUrl, stripText } from '../utils/seo'
 
 const Product = () => {
@@ -41,6 +42,7 @@ const Product = () => {
     if (!productData?._id || trackedProductId.current === productData._id) return
     trackedProductId.current = productData._id
     trackViewContent(productData)
+    trackTikTokViewContent(productData)
   }, [productData])
 
   if (!productData) return <div className='opacity-0'></div>

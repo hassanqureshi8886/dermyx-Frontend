@@ -18,6 +18,7 @@ import Navbar from './components/Navbar'
 import CatalogueNotice from './components/CatalogueNotice'
 import Footer from './components/Footer'
 import MetaPixelTracker from './components/MetaPixelTracker'
+import TikTokPixelTracker from './components/TikTokPixelTracker'
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Seo from './components/Seo'
@@ -61,6 +62,7 @@ const App = () => {
     <div className='w-full min-h-screen bg-white'>
       <ToastContainer />
       <MetaPixelTracker />
+      <TikTokPixelTracker />
       {staticSeo && <Seo path={pathname} {...staticSeo} />}
       
       {/* Full width Header & Navbar */}

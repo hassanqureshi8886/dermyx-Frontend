@@ -5,8 +5,10 @@ import './index.css'
 import { BrowserRouter } from 'react-router-dom'
 import ShopContextProvider from './context/ShopContext.jsx'
 import { initMetaPixel } from './utils/metaPixel.js'
+import { initTikTokPixel } from './utils/tiktokPixel.js'
 
 initMetaPixel()
+initTikTokPixel()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>

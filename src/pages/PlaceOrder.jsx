@@ -7,6 +7,7 @@ import { toast } from 'react-toastify'
 import { bundleUnitPrice } from '../utils/bundlePricing'
 import { shippingFeeFor, FREE_SHIPPING_THRESHOLD } from '../utils/shipping'
 import { trackInitiateCheckoutOnce, trackPurchaseOnce } from '../utils/metaPixel'
+import { trackTikTokInitiateCheckoutOnce, trackTikTokPurchaseOnce } from '../utils/tiktokPixel'
 
 const emptyAddress = {
     firstName: '',
@@ -116,6 +117,11 @@ const PlaceOrder = () => {
             value: +(subtotal + shipping).toFixed(2),
             numItems,
         });
+        trackTikTokInitiateCheckoutOnce(signatureParts.sort().join('|'), {
+            contentIds,
+            value: +(subtotal + shipping).toFixed(2),
+            numItems,
+        });
     }, [cartItems, products, subtotal, shipping]);
 
     const onSubmitHandler = async (event) => {
@@ -184,6 +190,11 @@ const PlaceOrder = () => {
                 const orderId = response.data.orderId;
                 const finalAmount = Number(response.data.amount ?? orderData.amount) || 0;
                 trackPurchaseOnce(orderId, {
+                    value: finalAmount,
+                    contentIds: orderItems.map((item) => item._id),
+                    numItems: orderItems.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0),
+                });
+                trackTikTokPurchaseOnce(orderId, {
                     value: finalAmount,
                     contentIds: orderItems.map((item) => item._id),
                     numItems: orderItems.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0),

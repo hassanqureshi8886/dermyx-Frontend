@@ -5,6 +5,7 @@ import axios from 'axios'
 import { ShopContext } from './ShopContextValue'
 import { bundleTotal, bundleUnitPrice, normalizeCart } from '../utils/bundlePricing'
 import { trackAddToCart } from '../utils/metaPixel'
+import { trackTikTokAddToCart } from '../utils/tiktokPixel'
 
 // Ensure requests specify JSON acceptance to prevent 406 Not Acceptable responses
 axios.defaults.headers.common['Accept'] = 'application/json';
@@ -55,6 +56,7 @@ const ShopContextProvider = (props) => {
 
         const addedProduct = products.find((product) => product._id === itemId);
         trackAddToCart(addedProduct, 1, addedProduct?.price);
+        trackTikTokAddToCart(addedProduct, 1, addedProduct?.price);
 
         if (token) {
             try {
@@ -81,6 +83,7 @@ const ShopContextProvider = (props) => {
 
         const addedProduct = products.find((product) => product._id === itemId);
         trackAddToCart(addedProduct, qty, addedProduct ? bundleTotal(addedProduct.price, qty) : 0);
+        trackTikTokAddToCart(addedProduct, qty, addedProduct ? bundleTotal(addedProduct.price, qty) : 0);
 
         if (token) {
             try {
