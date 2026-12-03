@@ -3,8 +3,8 @@ import banner1 from '../assets/HeroBanners/Banner1.png'
 import banner1Mobile from '../assets/HeroBanners/mb-banner1.png'
 import banner2 from '../assets/HeroBanners/Banner2.png'
 import banner2Mobile from '../assets/HeroBanners/mb-banner2.png'
-import banner3 from '../assets/HeroBanners/Banner3.jfif'
-import banner3Mobile from '../assets/HeroBanners/mb-banner3.jfif'
+import banner3 from '../assets/HeroBanners/Banner3.png'
+import banner3Mobile from '../assets/HeroBanners/mb-banner3.png'
 
 const SLIDE_MS = 3000
 
