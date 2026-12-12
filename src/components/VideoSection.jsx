@@ -9,6 +9,7 @@ import Video7 from '../assets/VideoSection/Video7.mp4';
 import Video8 from '../assets/VideoSection/Video8.mp4';
 import Video9 from '../assets/VideoSection/Video9.mp4';
 import Video10 from '../assets/VideoSection/Video10.mp4';
+import Video11 from '../assets/VideoSection/Video11.mp4';
 
 // Portrait clips — playback is gated on visibility so the page never streams
 // more than the one or two cards actually on screen.
@@ -23,6 +24,7 @@ const videoCards = [
   { id: 8, videoUrl: Video8 },
   { id: 9, videoUrl: Video9 },
   { id: 10, videoUrl: Video10 },
+  { id: 11, videoUrl: Video11 },
 ];
 
 const VideoCard = ({ card, onActivity }) => {
