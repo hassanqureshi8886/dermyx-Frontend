@@ -5,7 +5,7 @@ import { ShopContext } from '../context/ShopContextValue'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { bundleUnitPrice } from '../utils/bundlePricing'
-import { shippingFeeFor, FREE_SHIPPING_THRESHOLD } from '../utils/shipping'
+import { shippingFeeFor } from '../utils/shipping'
 import { trackInitiateCheckoutOnce, trackPurchaseOnce } from '../utils/metaPixel'
 import { trackTikTokInitiateCheckoutOnce, trackTikTokPurchaseOnce } from '../utils/tiktokPixel'
 
@@ -53,8 +53,7 @@ const PlaceOrder = () => {
     const shipping = shippingFeeFor(subtotal, delivery_fee);
     const discount = coupon ? +(subtotal * coupon.percent / 100).toFixed(2) : 0;
     const orderTotal = +(subtotal + shipping - discount).toFixed(2);
-    // Codes are not offered once the cart passes the free-shipping threshold.
-    const couponAvailable = subtotal <= FREE_SHIPPING_THRESHOLD;
+    const couponAvailable = true;
 
     // The code is checked against the backend; the order keeps the discount it
     // returns rather than anything typed in this form.
@@ -86,14 +85,6 @@ const PlaceOrder = () => {
         setCouponError('');
     };
 
-    // A code applied below the threshold must not survive into a cart that is
-    // now above it, or the hidden discount would still reduce the total.
-    useEffect(() => {
-        if (subtotal <= FREE_SHIPPING_THRESHOLD) return;
-        setCoupon(null);
-        setCouponInput('');
-        setCouponError('');
-    }, [subtotal]);
 
     // InitiateCheckout belongs to the moment checkout opens, not to the order
     // button. The cart signature makes refreshes and StrictMode re-runs silent,

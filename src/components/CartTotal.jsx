@@ -25,7 +25,7 @@ const CartTotal = ({ discount = 0, couponCode = '', children = null }) => {
             {subtotal > 0 && (
                 <>
                     <div className='flex justify-between'>
-                        <p>Shipping Fee</p>
+                        <p>Shipping Fee <span className='text-[10px] font-semibold uppercase tracking-wide text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 ml-1'>Limited Time Offer</span></p>
                         <p className={shipping === 0 ? 'font-semibold text-emerald-700' : ''}>
                             {shipping === 0
                                 ? 'FREE'
