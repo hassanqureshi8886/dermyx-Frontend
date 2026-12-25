@@ -5,7 +5,9 @@ import { ShopContext } from '../context/ShopContextValue'
 
 const announcements = [
     { text: '✦ Year End Sale Flat 20% Off  from 25th December to 31st December' },
+    { text: '✦ Limited time offer' },
     { text: '✦ Year End Sale Flat 20% Off  from 25th December to 31st December' },
+    { text: '✦ Limited time offer' },
 ]
 
 const Navbar = () => {

@@ -16,7 +16,7 @@ const TrustBadges = () => {
         .animate-trust-marquee {
           display: flex;
           width: max-content;
-          animation: marqueeTrust 30s linear infinite;
+          animation: marqueeTrust 60s linear infinite;
         }
         .animate-trust-marquee:hover {
           animation-play-state: paused;
