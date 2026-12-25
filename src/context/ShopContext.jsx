@@ -13,7 +13,8 @@ axios.defaults.headers.common['Accept'] = 'application/json';
 const ShopContextProvider = (props) => {
 
     const currency = 'Rs.';
-    const delivery_fee = 250;
+    const delivery_fee = 150;
+    const delivery_fee_original = 250; // shown as crossed-out in cart
     // The storefront always calls its own origin: Vite proxies /api in
     // development and vercel.json rewrites /api to the API deployment in
     // production. Calling the API domain directly made every request depend on
@@ -266,7 +267,7 @@ const ShopContextProvider = (props) => {
     }, [token, navigate])
 
     const value = {
-        products, currency, delivery_fee,
+        products, currency, delivery_fee, delivery_fee_original,
         productsStatus, retryProducts,
         search, setSearch, showSearch, setShowSearch,
         cartItems, addToCart, setBundleQuantity, setCartItems,

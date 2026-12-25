@@ -5,7 +5,7 @@ import { shippingFeeFor } from '../utils/shipping';
 
 const CartTotal = ({ discount = 0, couponCode = '', children = null }) => {
 
-    const {currency,delivery_fee,getCartAmount} = useContext(ShopContext);
+    const {currency,delivery_fee,delivery_fee_original,getCartAmount} = useContext(ShopContext);
     const subtotal = getCartAmount();
     const shipping = shippingFeeFor(subtotal, delivery_fee);
     const total = subtotal === 0 ? 0 : +(subtotal + shipping - discount).toFixed(2);
@@ -27,7 +27,15 @@ const CartTotal = ({ discount = 0, couponCode = '', children = null }) => {
                     <div className='flex justify-between'>
                         <p>Shipping Fee</p>
                         <p className={shipping === 0 ? 'font-semibold text-emerald-700' : ''}>
-                            {shipping === 0 ? 'FREE' : `${currency} ${shipping.toFixed(2)}`}
+                            {shipping === 0
+                                ? 'FREE'
+                                : (
+                                    <span className='flex items-center gap-2'>
+                                        <span className='line-through text-gray-400'>{currency} {delivery_fee_original.toFixed(2)}</span>
+                                        <span className='font-semibold text-gray-800'>{currency} {shipping.toFixed(2)}</span>
+                                    </span>
+                                )
+                            }
                         </p>
                     </div>
                     <hr />
