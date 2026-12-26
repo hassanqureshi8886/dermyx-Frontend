@@ -1,23 +1,22 @@
-// Bundle pricing is derived from the quantity in the cart, so no discounted
-// price needs to be encoded in the cart key itself.
-export const tierDiscount = (qty) => (qty >= 3 ? 0.10 : qty >= 2 ? 0.05 : 0);
+// No bundle discounts — all quantities pay the same unit price.
+export const tierDiscount = (_qty) => 0;
 
-export const bundleUnitPrice = (basePrice, qty) =>
-  +(basePrice * (1 - tierDiscount(qty))).toFixed(2);
+export const bundleUnitPrice = (basePrice, _qty) =>
+  +(basePrice * 1).toFixed(2);
 
 export const bundleTotal = (basePrice, qty) =>
-  +(bundleUnitPrice(basePrice, qty) * qty).toFixed(2);
+  +(basePrice * qty).toFixed(2);
 
 export const getTiers = (basePrice) =>
   [1, 2, 3].map((qty) => ({
     qty,
     label: `Buy ${qty}`,
-    discount: tierDiscount(qty),
-    badge: qty === 1 ? null : `${Math.round(tierDiscount(qty) * 100)}% OFF`,
+    discount: 0,
+    badge: null,
     ribbon: qty === 2 ? 'Most Popular' : null,
     total: bundleTotal(basePrice, qty),
-    unit: bundleUnitPrice(basePrice, qty),
-    original: qty === 1 ? null : +(basePrice * qty).toFixed(2),
+    unit: basePrice,
+    original: null,
   }));
 
 const isTierKey = (key) => typeof key === 'string' && key.startsWith('tier_');
